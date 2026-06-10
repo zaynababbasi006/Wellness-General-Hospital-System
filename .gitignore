@@ -1,0 +1,21 @@
+# Compiled Java class files
+*.class
+
+# Mac system files
+.DS_Store
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+nbproject/
+*.project
+*.classpath
+
+# MySQL Connector (large library - not needed in repo)
+mysql-connector-j-9.4.0/
+
+# Build output
+bin/
+out/
+build/
