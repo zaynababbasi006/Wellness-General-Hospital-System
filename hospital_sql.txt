@@ -1,0 +1,103 @@
+CREATE DATABASE hospital;
+USE hospital;
+
+
+CREATE TABLE patients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    issue VARCHAR(255)
+);
+
+INSERT INTO patients (name, age, issue) VALUES
+('Ali Khan', 25, 'Fever'),
+('Sara Ahmed', 32, 'Headache'),
+('Usman Malik', 45, 'Diabetes'),
+('Ayesha Noor', 19, 'Stomach Pain');
+
+
+
+CREATE TABLE doctors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    specialization VARCHAR(100)
+);
+
+INSERT INTO doctors (name, specialization) VALUES
+('Dr. Ahmed Raza', 'Cardiologist'),
+('Dr. Sana Iqbal', 'Neurologist'),
+('Dr. Hamza Ali', 'General Physician'),
+('Dr. Maryam Siddiqui', 'Gynecologist');
+
+
+
+CREATE TABLE appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_name VARCHAR(100),
+    doctor_name VARCHAR(100),
+    date VARCHAR(20)
+);
+
+INSERT INTO appointments (patient_name, doctor_name, date) VALUES
+('Ali Khan', 'Dr. Hamza Ali', '2026-01-18'),
+('Sara Ahmed', 'Dr. Sana Iqbal', '2026-01-19'),
+('Usman Malik', 'Dr. Ahmed Raza', '2026-01-20');
+
+
+
+
+CREATE TABLE staff (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    role VARCHAR(100)
+);
+
+INSERT INTO staff (name, role) VALUES
+('Bilal Hussain', 'Receptionist'),
+('Nida Fatima', 'Nurse'),
+('Kamran Sheikh', 'Lab Assistant'),
+('Hina Aslam', 'Ward Attendant');
+
+
+
+
+CREATE TABLE rooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_name VARCHAR(100),
+    room_no VARCHAR(20)
+);
+
+INSERT INTO rooms (patient_name, room_no) VALUES
+('Ali Khan', '101A'),
+('Usman Malik', '202B'),
+('Sara Ahmed', '303C');
+
+
+
+
+CREATE TABLE inventory (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    item_name VARCHAR(100),
+    quantity INT
+);
+
+INSERT INTO inventory (item_name, quantity) VALUES
+('Syringes', 150),
+('Gloves', 500),
+('Masks', 300),
+('IV Drips', 80);
+
+
+
+
+
+CREATE TABLE bills (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_name VARCHAR(100),
+    amount DOUBLE
+);
+
+INSERT INTO bills (patient_name, amount) VALUES
+('Ali Khan', 2500.00),
+('Sara Ahmed', 1800.00),
+('Usman Malik', 4200.50);
